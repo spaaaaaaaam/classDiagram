@@ -1,0 +1,42 @@
+//
+// Created by sr0005 on 3/19/2026.
+//
+
+#include "SpeicalAgent.h"
+#include "ANN.h"
+#include<vector>
+#include"random.h"
+
+Rand random;
+
+std::vector<ANN> Networks;
+int input;
+bool AnnOrProc; //is it and ANN or a procces?
+
+
+ANN CreateAnn( int inputs) {
+    ANN net;
+
+    for (int i = 0; i < 64; i++) {
+        net.append(0,0);
+
+    }
+    for (int i = 0; i < random.genNum(12); i++) {
+        std::vector<int> row;
+        for (int j = 0; j <random.genNum(128); j++) {
+            row.push_back(random.genNum(net.GetRowSize(i)));
+        }
+        net.append(&row);
+    }
+    return net;
+
+}
+
+ANN MutAnn() {
+    ANN net;
+    return(net);
+}
+std::vector<int> RunNet(std::vector<int> inputs) {
+    std::vector<int> outputs;
+    return(outputs);
+}
