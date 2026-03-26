@@ -7,6 +7,7 @@
 
 std::vector<std::vector<int>> Network = {{}};
 
+ANN::ANN(){}
 
 void append(void* what, int row = -1){
     if (!(row == -1)){
@@ -17,7 +18,7 @@ void append(void* what, int row = -1){
         Network.push_back(push);
     }
 
-};
+}
 
 void cut(int row, int col) {
     // not sure why I would need this or how i would make it

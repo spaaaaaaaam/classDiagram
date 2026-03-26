@@ -13,5 +13,5 @@ int main() { // main
     std::cout<<"it comps";
     ANN TestAnn;
     std::vector<int> TestVect= {0,0,0};
-    TestAnn.append(&TestVect );
+    //TestAnn.append(&TestVect );
 }
