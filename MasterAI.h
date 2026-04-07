@@ -4,9 +4,20 @@
 
 #ifndef CLASSDIAGRAM_MASTERAI_H
 #define CLASSDIAGRAM_MASTERAI_H
+#include "TaskBreakdown.h"
+#include "TaskManager.h"
+#include "ANN.h"
 
 
 class MasterAI {
+public:
+    TaskBreakdown Breakdown;
+    TaskManager Manager;
+
+    MasterAI() {
+
+    }
+
 };
 
 

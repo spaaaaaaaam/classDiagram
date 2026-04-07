@@ -1,0 +1,5 @@
+- find 5 apples:
+-least steps taken
+
+- avoid bears
+- most steps survived

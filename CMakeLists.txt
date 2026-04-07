@@ -17,4 +17,6 @@ add_executable(classDiagram main.cpp
         ANN.cpp
         ANN.h
         random.cpp
-        random.h)
+        random.h
+        ExpertProcces.cpp
+        ExpertProcces.h)
