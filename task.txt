@@ -1,0 +1,40 @@
+sf
+
+any unrecognized commands are ignored
+
+desc:
+
+- find 5 apples:
+-least steps taken
+
+format:
+(var)
+min val
+max val
+
+
+applex
+var
+0
+19
+
+appley
+var
+0
+19
+
+playerx
+var
+0
+19
+
+playery
+var
+0
+19
+
+
+goal means what the AI is trying to max
+goal
+score
+

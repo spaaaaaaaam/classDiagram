@@ -3,3 +3,8 @@
 //
 
 #include "TaskBreakdown.h"
+#include "ExpertSystem.h"
+#include "ExpertProcces.h"
+
+TaskBreakdown TaskImplier;
+

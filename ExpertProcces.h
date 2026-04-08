@@ -5,9 +5,13 @@
 #ifndef CLASSDIAGRAM_EXPERTPROCCES_H
 #define CLASSDIAGRAM_EXPERTPROCCES_H
 
+#include <iostream>
+#include <fstream>
+#include <string>
+
 
 class ExpertProcces {
-
+    void ReadInfo();
 };
 
 

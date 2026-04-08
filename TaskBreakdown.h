@@ -10,9 +10,11 @@
 
 
 class TaskBreakdown :SpeicalAgent {
-    ExpertSystem TaskImplier; // its job is to figure out parameters that could be changed for diffrent sceniros
+
+
+    ExpertProcces TaskImplier; // its job is to figure out parameters that could be changed for diffrent sceniros
     ExpertSystem SitGen; // its job is to create training sceniros
-    void Train
+    void Train();
 };
 
 

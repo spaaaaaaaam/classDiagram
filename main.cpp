@@ -10,8 +10,12 @@
 #include"TaskManager.h"
 
 int main() { // main
-    std::cout<<"it comps";
-    ANN TestAnn;
-    std::vector<int> TestVect= {0,0,0};
-    //TestAnn.append(&TestVect );
+
+    //setup AI
+    MasterAI Agent;
+    Agent.train();
+    Agent.run();
+
+    return 0;
+
 }

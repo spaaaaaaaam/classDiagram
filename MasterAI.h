@@ -11,8 +11,26 @@
 
 class MasterAI {
 public:
+    // agent managers
     TaskBreakdown Breakdown;
     TaskManager Manager;
+
+    // vars
+    std::string goalName;
+
+    //funcs
+
+    // operator funcs
+    void train();
+    void operateBreakdown();
+    void operateManager();
+    void operateTurn();
+    void TrainBreakdown();
+    void TrainManger();
+
+    // job funcs
+    void getBreakdownInfo();
+
 
     MasterAI() {
 
