@@ -35,6 +35,14 @@ var
 
 
 goal means what the AI is trying to max
+this var is what the AI looks for
 goal
 score
+
+outputS
+moveup
+movedown
+moveright
+moveleft
+outputE
 

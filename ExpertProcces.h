@@ -11,6 +11,7 @@
 
 
 class ExpertProcces {
+public:
     void ReadInfo();
 };
 

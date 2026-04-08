@@ -27,6 +27,7 @@ public:
     void operateTurn();
     void TrainBreakdown();
     void TrainManger();
+    void run();
 
     // job funcs
     void getBreakdownInfo();
