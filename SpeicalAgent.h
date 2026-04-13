@@ -5,7 +5,7 @@
 #ifndef CLASSDIAGRAM_SPEICALAGENT_H
 #define CLASSDIAGRAM_SPEICALAGENT_H
 
-#include "ANN.h"
+#include "tools/ANN.h"
 
 
 class SpeicalAgent {

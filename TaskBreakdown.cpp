@@ -3,8 +3,8 @@
 //
 
 #include "TaskBreakdown.h"
-#include "ExpertSystem.h"
-#include "ExpertProcces.h"
+#include "communication/reader.h"
+#include "communication/reader.h"
 
 TaskBreakdown TaskImplier;
 

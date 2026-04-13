@@ -12,11 +12,10 @@ add_executable(classDiagram main.cpp
         TaskBreakdown.h
         TaskManager.cpp
         TaskManager.h
-        ExpertSystem.cpp
-        ExpertSystem.h
-        ANN.cpp
-        ANN.h
-        random.cpp
-        random.h
-        ExpertProcces.cpp
-        ExpertProcces.h)
+        tools/ANN.cpp
+        tools/ANN.h
+        tools/random.cpp
+        tools/random.h
+        communication/reader.cpp
+        communication/reader.h
+        )

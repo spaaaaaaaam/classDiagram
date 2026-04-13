@@ -2,7 +2,7 @@
 // Created by sr0005 on 4/7/2026.
 //
 
-#include "ExpertProcces.h"
+#include "reader.h"
 
 #include <cmath>
 #include <iostream>
@@ -17,7 +17,7 @@
 
 
 // this func reads the task file
-void ExpertProcces::ReadInfo() {
+void reader::ReadInfo() {
 
     // setup file reader
     std::ifstream file("task.txt");
@@ -26,9 +26,6 @@ void ExpertProcces::ReadInfo() {
     char expec = 'n';
 
     //vars that store read info
-    std::vector<std::vector<int>> vars;
-    std::vector<std::string> outputs;
-    std::string goal;
 
 
     while (line != "sf"){
@@ -43,20 +40,20 @@ void ExpertProcces::ReadInfo() {
             vars[size(vars) -1].push_back(std::stoi(line));
             expec == 'n';
         }
-        else if (line.compare("var")) {
+        else if (line.compare("var") == 0) {
             expec = '1';
         }
         else if (expec == 'm') {
             goal = line;
             expec = 'n';
         }
-        else if (line.compare("goal")) {
+        else if (line.compare("goal") == 0) {
             expec = 'm';
         }
-        else if (line.compare("outputS")) {
+        else if (line.compare("outputS") == 0) {
             expec = 'o';
         }
-        else if (line.compare("outputE")) {
+        else if (line.compare("outputE") == 0) {
             expec = 'n';
         }
         else if (expec == 'o') {

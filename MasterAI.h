@@ -6,7 +6,7 @@
 #define CLASSDIAGRAM_MASTERAI_H
 #include "TaskBreakdown.h"
 #include "TaskManager.h"
-#include "ANN.h"
+#include "tools/ANN.h"
 
 
 class MasterAI {

@@ -1,18 +1,18 @@
 #include<iostream>
 #include<vector>
 #include<string>
-#include"ANN.h"
+#include "tools/ANN.h"
 #include"SpeicalAgent.h"
-#include"ExpertSystem.h"
-#include "ExpertProcces.h"
+#include "communication/reader.h"
+#include "communication/reader.h"
 #include"MasterAI.h"
-#include"random.h"
+#include "tools/random.h"
 #include"TaskBreakdown.h"
 #include"TaskManager.h"
 
 int main() { // main
 
-    ExpertProcces reader;
+    reader reader;
     reader.ReadInfo();
     /*
     //setup AI

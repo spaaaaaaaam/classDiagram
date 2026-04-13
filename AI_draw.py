@@ -63,7 +63,6 @@ def draw_grid():
 
 
 
-
 running = True
 
 test_ent = entity(0,0,[255,0,0])

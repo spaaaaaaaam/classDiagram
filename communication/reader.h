@@ -8,10 +8,14 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>
 
 
-class ExpertProcces {
+class reader {
 public:
+    std::vector<std::vector<int>> vars;
+    std::vector<std::string> outputs;
+    std::string goal;
     void ReadInfo();
 };
 

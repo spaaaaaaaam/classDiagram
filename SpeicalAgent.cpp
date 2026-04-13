@@ -3,9 +3,9 @@
 //
 
 #include "SpeicalAgent.h"
-#include "ANN.h"
+#include "tools/ANN.h"
 #include<vector>
-#include"random.h"
+#include "tools/random.h"
 
 Rand random;
 
