@@ -12,15 +12,22 @@
 
 int main() { // main
 
+    // communication setup
+    reader talker;
+
     // params:
     int varToMax;
     int inputs[10];
-    int outputs[]
+    int outputs[];
 
     //setup AI
     MasterAI Agent;
     Agent.train();
-    Agent.run();
+
+    bool run = true;
+    while (run) {
+        talker
+    }
 
 
 
