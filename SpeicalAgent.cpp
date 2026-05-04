@@ -19,7 +19,7 @@ ANN CreateAnn( int inputs) {
 
     for (int i = 0; i < 64; i++) {
         int what = 0;
-        net.append(&what,0);
+         net.append(&what,0);
 
     }
     for (int i = 0; i < random.genNum(12); i++) {

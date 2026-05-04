@@ -65,10 +65,11 @@ def draw_grid():
 
 running = True
 
-test_ent = entity(0,0,[255,0,0])
+ents = [entity(1,1,[255,0,0])]
 while running:
     screen.fill(WHITE)
-    test_ent.draw()
+    for i in range(0,len(ents)):
+        ents[i].draw()
     draw_grid()
 
     for event in pygame.event.get():

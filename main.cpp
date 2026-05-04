@@ -12,14 +12,18 @@
 
 int main() { // main
 
-    reader reader;
-    reader.ReadInfo();
-    /*
+    // params:
+    int varToMax;
+    int inputs[10];
+    int outputs[]
+
     //setup AI
     MasterAI Agent;
     Agent.train();
     Agent.run();
-    */
+
+
+
     return 0;
 
 }
