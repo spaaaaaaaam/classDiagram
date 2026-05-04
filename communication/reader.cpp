@@ -21,7 +21,14 @@ void reader::ReadInfo(std::vector<int> outputs) {
     // setup file reader
     std::ifstream file("task.txt");
     std::string line;
-    getline(file,line);
+
+    while (getline(file,line)) {
+        turn = line;
+
+
+    }
+
+
 
 
 

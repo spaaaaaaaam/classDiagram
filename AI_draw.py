@@ -1,4 +1,6 @@
 import pygame
+import communication
+from communication import exchange_reader
 
 
 class entity:
@@ -67,6 +69,8 @@ running = True
 
 ents = [entity(1,1,[255,0,0])]
 while running:
+    exchange_reader.talker()
+
     screen.fill(WHITE)
     for i in range(0,len(ents)):
         ents[i].draw()
