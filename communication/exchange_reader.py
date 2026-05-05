@@ -29,18 +29,21 @@ def talker():
     # read file
     talk = open("communication/talk.txt","r")
     var_inputs = proc_inps(talk.read())
-    turn = var_inputs[0]
-    var_inputs.pop(0)
-    talk.close()
+    try:
+        turn = var_inputs[0]
+        var_inputs.pop(0)
+        talk.close()
+    except:
+        pass
 
     if turn == "C":
         # write to file
         talk = open("communication/talk.txt","w")
-        write = "P\n1" # P\n{var}\n{var}\n{var}...
+        write = "P\n1\n2\n3\n4\n5\n6\n7\n8\n9" # P\n{var}\n{var}\n{var}...
         talk.writelines(write)
         talk.close()
         return(var_inputs)
-        print("read inputs, wrote outputs")
+        #print("read inputs, wrote outputs")
     else:
         print("waiting for input")
         return([])

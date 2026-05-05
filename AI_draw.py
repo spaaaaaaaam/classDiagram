@@ -1,4 +1,6 @@
 import pygame
+import random
+import time
 import communication
 from communication import exchange_reader
 
@@ -15,23 +17,53 @@ class entity:
 
         pygame.draw.circle(screen, self.color, (pix_x, pix_y), CELL_SIZE // 3)
 
-class apple(entity):
-    def __init__(self,x,y,color):
-        super.__init__(self,x,y,color)
-    def check_if_eaten(self):
-        pass #if Agent is on then it is eaten
+    def get_loc(self):
+        return([self.x,self.y])
 
+
+class apple(entity):
+    def __init__(self,x,y):
+        entity.__init__(self,x,y,[235,30,10])
+
+    def on_turn(self):
+        pass #if Agent is on then it is eaten
 class bear(entity):
-    def __init__(self,x,y,color,hp,str):
+    def __init__(self,x,y,hp,stren):
         self.health = hp
-        self.strength = str
-        super.__init__(self,x,y,color)
+        self.strength = stren
+        entity.__init__(self,x,y,[120,100,50])
+    def on_turn(self):
+        self.x += random.randint(0,2) -1
+        self.y += random.randint(0,2) -1
+        if self.y > 15:
+            self.y -= 2
+        elif self.y < 0:
+            self.y+=2
+        if self.x > 20:
+            self.x -=2
+        elif self.x < 0:
+            self.x += 2
+
 
 class Agent(entity):
-    def __init__(self,x,y,color,ANN = "player"):
-        if not ANN == "player":
-            AI_net = ANN
-        super.__init__(self,x,y,color)
+    def __init__(self,x,y,hp):
+        self.health = hp
+        entity.__init__(self,x,y,[225,200,0])
+    def on_turn(self):
+        pass
+
+    def check_col(self):
+        pass# this need to tell the the agent if there is anything on it tile (apple or bear
+
+    def action(self,action): # if then soup of possible actions to for the agent to take
+        if action == "up" and self.y < 14:
+            self.y+=1
+        if action == "down" and self.y > 0:
+            self.y -= 1
+        if action == "right" and self.x < 19:
+            self.x += 1
+        if action == "left" and self.x > 0:
+            self.x -=1
 
 
 
@@ -67,14 +99,23 @@ def draw_grid():
 
 running = True
 
-ents = [entity(1,1,[255,0,0])]
+ents = [Agent(1,1,1)]
+for i in range(0,5):
+    ents.append(bear(random.randint(0,19),random.randint(0,14),1,1))
+    ents.append(apple(random.randint(0,19),random.randint(0,14)))
+
+
 while running:
     exchange_reader.talker()
 
     screen.fill(WHITE)
     for i in range(0,len(ents)):
+        ents[i].on_turn()
         ents[i].draw()
+        time.sleep(.01)
     draw_grid()
+    ents[0].check_col()
+    ents[0].action("right")
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -83,3 +124,5 @@ while running:
     pygame.display.flip()
 
 pygame.quit()
+
+

@@ -4,3 +4,6 @@
 
 #include "MasterAI.h"
 
+void MasterAI::train() {
+}
+

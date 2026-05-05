@@ -9,6 +9,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <filesystem>
 /*
  *the goal of this class is to hold a number of
  * functions and vars that might be used by
@@ -17,20 +18,26 @@
 
 
 // this func reads the task file
-void reader::ReadInfo(std::vector<int> outputs) {
+std::vector<int> reader::ReadInfo(std::vector<int>inputs) {
     // setup file reader
-    std::ifstream file("task.txt");
+    std::ifstream file("../communication/talk.txt");
     std::string line;
-
-    while (getline(file,line)) {
-        turn = line;
-
-
+    std::getline(file,line);
+    std::filesystem::path sfdgj=std::filesystem::current_path();
+    std::vector<int> outputed = {};
+    turn = line;
+    if (turn != "C") {
+        while (std::getline(file,line)) {
+            std::cout<<line;
+        }
+    }
+        file.close();
+    std::ofstream fileWrite;
+    fileWrite.open("../communication/talk.txt");
+    fileWrite << "C\n";
+    for (int i = 0; i < inputs.size(); i++) {
+        fileWrite << std::to_string(inputs[i]) + "\n";
     }
 
-
-
-
-
-
+    return(outputed);
 }

@@ -17,7 +17,7 @@ public:
     std::vector<std::string> outputs;
     std::string goal;
     std::string turn = "client";
-    void ReadInfo(std::vector<int>outputs); // returns inputs gives outputs
+    std::vector<int> ReadInfo(std::vector<int> inputs); // returns inputs gives outputs
 
 };
 

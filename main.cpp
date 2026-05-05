@@ -5,6 +5,7 @@
 #include"SpeicalAgent.h"
 #include "communication/reader.h"
 #include "communication/reader.h"
+//#include "communication/talk.txt"
 #include"MasterAI.h"
 #include "tools/random.h"
 #include"TaskBreakdown.h"
@@ -18,7 +19,7 @@ int main() { // main
     // params:
     int varToMax;
     int inputs[10];
-    int outputs[];
+    std::vector<int> outputs = {1,2,3,4,5,6,7,8,9};
 
     //setup AI
     MasterAI Agent;
@@ -26,7 +27,7 @@ int main() { // main
 
     bool run = true;
     while (run) {
-        talker
+        talker.ReadInfo(outputs);
     }
 
 
