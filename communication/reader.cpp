@@ -20,24 +20,21 @@
 // this func reads the task file
 std::vector<int> reader::ReadInfo(std::vector<int>inputs) {
     // setup file reader
-    std::ifstream file("../communication/talk.txt");
+    std::ifstream file("../communication/PyTalk.txt");
     std::string line;
-    std::getline(file,line);
-    std::filesystem::path sfdgj=std::filesystem::current_path();
     std::vector<int> outputed = {};
-    turn = line;
-    if (turn != "C") {
-        while (std::getline(file,line)) {
-            std::cout<<line;
-        }
+    while (std::getline(file,line)) {
+        std::cout<<line;
     }
-        file.close();
+    file.close();
+
     std::ofstream fileWrite;
+    std::string write;
     fileWrite.open("../communication/talk.txt");
-    fileWrite << "C\n";
     for (int i = 0; i < inputs.size(); i++) {
-        fileWrite << std::to_string(inputs[i]) + "\n";
+        write = write +  std::to_string(inputs[i]) + "\n";
     }
+    fileWrite <<write;
 
     return(outputed);
 }
