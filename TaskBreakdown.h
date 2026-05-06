@@ -10,11 +10,18 @@
 
 
 class TaskBreakdown :SpeicalAgent {
-
-
-    reader TaskImplier; // its job is to figure out parameters that could be changed for diffrent sceniros
-    reader SitGen; // its job is to create training sceniros
     void Train();
+    std::vector<int> ImplyTasks(std::vector<int>inputs, int numOfScens);
+
+    struct scenario {
+        std::vector<int> inputs;
+        std::vector<int> targetOutputs;
+    };
+
+    scenario createScenario(std::vector<std::vector<int>> inputs);
+
+
+
 };
 
 

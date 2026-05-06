@@ -5,6 +5,11 @@
 #include "TaskBreakdown.h"
 #include "communication/reader.h"
 #include "communication/reader.h"
+#include "tools/random.h"
+#include <vector>
 
-TaskBreakdown TaskImplier;
+std::vector<int> TaskBreakdown::ImplyTasks(std::vector<int> inputs, int numOfScens) {
+    
+}
+
 

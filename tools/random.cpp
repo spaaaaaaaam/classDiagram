@@ -6,11 +6,16 @@
 #include "random.h"
 
 Rand::Rand() {
-    std::cout << "seed for rand num gen";
-    std::cin >> prevNum;
+
 }
 
 int Rand::genNum(int ceiling){
     prevNum = (1234567 * (prevNum + 1)) ;
     return(std::abs(prevNum % (ceiling)));
+}
+void Rand::setSeed(int seed, bool ask) {
+    if (ask){
+        std::cout << "seed for rand num gen";
+        std::cin >> prevNum;
+    }
 }

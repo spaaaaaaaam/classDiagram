@@ -11,6 +11,7 @@ public:
     int prevNum;
     Rand();
     int genNum(int ceiling);
+    void setSeed(int seed, bool ask);
 };
 
 
