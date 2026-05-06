@@ -9,7 +9,7 @@
 
 class TaskManager : SpeicalAgent{
     public:
-    void buildManager(std::vector<);
+    void buildManager(std::vector<ANN>);
 
 };
 

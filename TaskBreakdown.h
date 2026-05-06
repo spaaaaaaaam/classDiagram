@@ -13,6 +13,7 @@
 class TaskBreakdown :SpeicalAgent {
     public:
 
+    //tools
     struct expertSystem {
         std::vector<ANN> network;
         std::vector<int> inputs; // list of index of input var
@@ -22,15 +23,17 @@ class TaskBreakdown :SpeicalAgent {
         std::vector<int> inputs;
         std::vector<int> targetOutputs;
     };
-
-    expertSystem Train();
-
     Rand random;
 
-    std::vector<scenario> ImplyTasks(std::vector<int>inputs, int numOfScens);
+    // funcs used to create the expert systems
+    expertSystem Train();
+    std::vector<std::vector<int>> ImplyTasks(std::vector<int>inputs, int numOfScens);
+    std::vector<scenario> createScenarios(std::vector<std::vector<int>> inputs);
 
-    scenario createScenario(std::vector<std::vector<int>> inputs);
+    // funcs used to run the expert systems
+    std::vector<int> runExpert(int system,std::vector<int> inputs);
 
+    // functions collected under one roof for convience
     std::vector<ANN> BreakDownMacro(std::vector<int> inputs, std::vector<int> outputs, int numOfScens);
 
 };

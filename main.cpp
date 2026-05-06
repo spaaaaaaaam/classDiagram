@@ -13,8 +13,6 @@
 
 int main() { // main
 
-
-
     // communication setup
     reader talker;
 
@@ -30,8 +28,7 @@ int main() { // main
     bool run = true;
     while (run) {
         outputs = Agent.run();
-        talker.ReadInfo(outputs);
-
+        inputs = talker.ReadInfo(outputs);
     }
 
 

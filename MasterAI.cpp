@@ -4,14 +4,8 @@
 
 #include "MasterAI.h"
 
-MasterAI::expertSystem MasterAI::rawSystemToES(std::vector<std::vector<std::vector<int>>> rawSystem) {
-    expertSystem packedSystem;
-    packedSystem.network.Network = rawSystem[0];
-}
-
 void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
     // the hard part
-
 
     // vars to modify the AI:
     int qauntExpertSystems = 3;
@@ -25,5 +19,7 @@ void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
 }
 std::vector<int> MasterAI::run() {
     //the easy part
+    std::vector<int> outputs;
+    return(outputs);
 }
 
