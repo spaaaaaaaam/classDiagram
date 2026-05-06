@@ -7,3 +7,7 @@
 void TaskManager::buildManager(std::vector<ANN>) {
 }
 
+int TaskManager::run(std::vector<int> inputs) {
+    return 1;
+}
+

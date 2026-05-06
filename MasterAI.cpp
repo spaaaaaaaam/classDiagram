@@ -9,6 +9,7 @@ void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
 
     // vars to modify the AI:
     int qauntExpertSystems = 3;
+    int numOfOutputs = outputs.size();
 
     // Task breakdown
     std::vector<ANN> Systems = Breakdown.BreakDownMacro(inputs, outputs, qauntExpertSystems);
@@ -19,7 +20,8 @@ void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
 }
 std::vector<int> MasterAI::run() {
     //the easy part
-    std::vector<int> outputs;
+
+    std::vector<int> outputs = {0,1,2};
     return(outputs);
 }
 

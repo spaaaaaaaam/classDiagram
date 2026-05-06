@@ -18,7 +18,7 @@
 
 
 // this func reads the task file
-std::vector<int> reader::ReadInfo(std::vector<int>inputs) {
+std::vector<int> reader::ReadInfo(std::vector<int>inputs, int numOfOutputs) {
     // setup file reader
     std::ifstream file("../communication/PyTalk.txt");
     std::string line;
@@ -34,7 +34,7 @@ std::vector<int> reader::ReadInfo(std::vector<int>inputs) {
     for (int i = 0; i < inputs.size(); i++) {
         write = write +  std::to_string(inputs[i]) + "\n";
     }
-    fileWrite <<write;
+    fileWrite << write;
 
     return(outputed);
 }

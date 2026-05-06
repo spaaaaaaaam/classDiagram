@@ -10,6 +10,7 @@
 class TaskManager : SpeicalAgent{
     public:
     void buildManager(std::vector<ANN>);
+    int run(std::vector<int>); //returns the index of the correct expert system
 
 };
 

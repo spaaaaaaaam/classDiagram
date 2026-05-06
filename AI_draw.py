@@ -43,11 +43,10 @@ class bear(entity):
             self.x -=2
         elif self.x < 0:
             self.x += 2
-
-
 class Agent(entity):
     def __init__(self,x,y,hp):
         self.health = hp
+        self.food = 20
         entity.__init__(self,x,y,[225,200,0])
     def on_turn(self):
         pass
@@ -99,14 +98,19 @@ def draw_grid():
 
 running = True
 
-ents = [Agent(1,1,1)]
-for i in range(0,5):
-    ents.append(bear(random.randint(0,19),random.randint(0,14),1,1))
-    ents.append(apple(random.randint(0,19),random.randint(0,14)))
+ents = []
 
+def reset_sim():
+    global ents
+    ents = [Agent(1, 1, 1)]
+    for i in range(0, 5):
+        ents.append(bear(random.randint(0, 19), random.randint(0, 14), 1, 1))
+        ents.append(apple(random.randint(0, 19), random.randint(0, 14)))
 
+reset_sim()
 while running:
-    exchange_reader.talker()
+    inputs = exchange_reader.talker(3)
+
 
     screen.fill(WHITE)
     for i in range(0,len(ents)):
@@ -114,8 +118,22 @@ while running:
         ents[i].draw()
         time.sleep(.01)
     draw_grid()
+
+    # agent control and managment
     ents[0].check_col()
-    ents[0].action("right")
+    if inputs[0] == 1:
+        ents[0].action("right")
+    elif inputs[1] == 1:
+        ents[0].action("left")
+    elif inputs[3] == 1:
+        ents[0].action("up")
+    elif inputs[4] == 1:
+        ents[0].action("down")
+    ents[0].food -= 1
+    if ents[0].food < 1:
+        ents[0].hp -= 1
+    if ents[0].health < 1:
+        reset_sim()
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -124,5 +142,5 @@ while running:
     pygame.display.flip()
 
 pygame.quit()
-
+print("Agent has died")
 

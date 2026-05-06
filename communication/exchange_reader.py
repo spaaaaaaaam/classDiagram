@@ -1,5 +1,5 @@
 # the job of this script is to read the talk.txt file to get output from AI
-def talker():
+def talker(expNumOutputs):
     run = True
     turn = "client"
     var_inputs = ""
@@ -28,20 +28,26 @@ def talker():
 
     # read file
 
+    run = True;
 
-    try:
-        talk = open("communication/talk.txt", "r")
-        var_inputs = proc_inps(talk.read())
+    while run:
+        try:
+            talk = open("communication/talk.txt", "r")
+            var_inputs = proc_inps(talk.read())
+            talk.close()
+        except:
+            pass
+
+
+        # write to file
+        talk = open("communication/PyTalk.txt","w")
+        write = "1\n2\n3\n4\n5\n6\n7\n8\n9" # P\n{var}\n{var}\n{var}...
+        talk.writelines(write)
         talk.close()
-    except:
-        pass
 
 
-    # write to file
-    talk = open("communication/PyTalk.txt","w")
-    write = "1\n2\n3\n4\n5\n6\n7\n8\n9" # P\n{var}\n{var}\n{var}...
-    talk.writelines(write)
-    talk.close()
+        if len(var_inputs) == expNumOutputs:
+            run = False
 
     print(var_inputs)
     return(var_inputs)

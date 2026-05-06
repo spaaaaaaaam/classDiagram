@@ -19,11 +19,12 @@ public:
     };
 
     // agent managers
-    TaskBreakdown Breakdown;
-    TaskManager Manager;
+    TaskBreakdown Breakdown; // takes inputs and builds expert systems for situations
+    TaskManager Manager; // takes live inputs and selects an expert
 
     // vars
     std::string goalName;
+    int numOfOutputs;
 
     //specific task funcs
     expertSystem rawSystemToES(std::vector<std::vector<std::vector<int>>> rawSystem);
