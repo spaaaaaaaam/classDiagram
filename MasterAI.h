@@ -11,6 +11,13 @@
 
 class MasterAI {
 public:
+
+    struct expertSystem {
+        ANN network;
+        std::vector<int> inputs; // list of index of input var
+        std::vector<int> outputs; // list of index of output vars
+    };
+
     // agent managers
     TaskBreakdown Breakdown;
     TaskManager Manager;
@@ -18,16 +25,17 @@ public:
     // vars
     std::string goalName;
 
-    //funcs
+    //specific task funcs
+    expertSystem rawSystemToES(std::vector<std::vector<std::vector<int>>> rawSystem);
 
     // operator funcs
-    void train();
+    void train(std::vector<int> inputs, std::vector<int> outputs);
     void operateBreakdown();
     void operateManager();
     void operateTurn();
     void TrainBreakdown();
     void TrainManger();
-    void run();
+    std::vector<int> run();
 
     // job funcs
     void getBreakdownInfo();

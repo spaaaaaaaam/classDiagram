@@ -13,21 +13,25 @@
 
 int main() { // main
 
+
+
     // communication setup
     reader talker;
 
     // params:
     int varToMax;
-    int inputs[10];
-    std::vector<int> outputs = {1,2,3,4,5,6,7,8,9};
+    std::vector<int> inputs {1,2,3,4,5,6,7,8,9};
+    std::vector<int> outputs = {1,2,3,4};
 
     //setup AI
     MasterAI Agent;
-    Agent.train();
+    Agent.train(inputs,outputs);
 
     bool run = true;
     while (run) {
+        outputs = Agent.run();
         talker.ReadInfo(outputs);
+
     }
 
 

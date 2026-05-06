@@ -3,3 +3,7 @@
 //
 
 #include "TaskManager.h"
+
+void TaskManager::buildManager(std::vector<ANN>) {
+}
+

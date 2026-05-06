@@ -19,7 +19,7 @@ ANN CreateAnn( int inputs) {
 
     for (int i = 0; i < 64; i++) {
         int what = 0;
-         net.append(&what,0);
+         net.append({what},0);
 
     }
     for (int i = 0; i < random.genNum(12); i++) {
@@ -27,7 +27,7 @@ ANN CreateAnn( int inputs) {
         for (int j = 0; j <random.genNum(128); j++) {
             row.push_back(random.genNum(net.GetRowSize(i)));
         }
-        net.append(&row,-1);
+        net.append({row},-1);
     }
     return net;
 

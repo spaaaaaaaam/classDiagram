@@ -9,7 +9,8 @@
 class ANN {
 public:
     std::vector<std::vector<int>> Network;
-    void append( void* what, int row );
+    std::vector<int> context;
+    void append(std::vector<int>, int row );
     void cut(int row, int col);
     int get(int row, int col);
     void set(int row, int col, int what);
