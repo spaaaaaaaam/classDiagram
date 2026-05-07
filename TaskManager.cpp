@@ -3,8 +3,9 @@
 //
 
 #include "TaskManager.h"
+#include "tools/expertSystem.h"
 
-void TaskManager::buildManager(std::vector<ANN>) {
+void TaskManager::buildManager(std::vector<expertSystem>) {
 }
 
 int TaskManager::run(std::vector<int> inputs) {

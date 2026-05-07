@@ -110,7 +110,7 @@ ents = []
 
 def reset_sim():
     global ents
-    ents = [Agent(1, 1, 1)]
+    ents = [Agent(1, 1, 100)]
     for i in range(0, 5):
         ents.append(bear(random.randint(0, 19), random.randint(0, 14), 1, 1))
         ents.append(apple(random.randint(0, 19), random.randint(0, 14)))
@@ -172,6 +172,7 @@ while running:
         ents[0].hp -= 1
     if ents[0].health < 1:
         reset_sim()
+        print("Agent has died")
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:

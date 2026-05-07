@@ -18,4 +18,5 @@ add_executable(classDiagram main.cpp
         tools/random.h
         communication/reader.cpp
         communication/reader.h
-        )
+        tools/expertSystem.h
+)

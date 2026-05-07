@@ -8,17 +8,14 @@
 #include "communication/reader.h"
 #include "communication/reader.h"
 #include "tools/random.h"
+#include "tools/expertSystem.h"
 
 
 class TaskBreakdown :SpeicalAgent {
     public:
 
     //tools
-    struct expertSystem {
-        std::vector<ANN> network;
-        std::vector<int> inputs; // list of index of input var
-        std::vector<int> outputs; // list of index of output vars
-    };
+
     struct scenario {
         std::vector<int> inputs;
         std::vector<int> targetOutputs;
@@ -26,7 +23,7 @@ class TaskBreakdown :SpeicalAgent {
     Rand random;
 
     // funcs used to create the expert systems
-    expertSystem Train();
+    expertSystem Train(scenario, int);
     std::vector<std::vector<int>> ImplyTasks(std::vector<int>inputs, int numOfScens);
     std::vector<scenario> createScenarios(std::vector<std::vector<int>> inputs);
 
@@ -34,7 +31,7 @@ class TaskBreakdown :SpeicalAgent {
     std::vector<int> runExpert(int system,std::vector<int> inputs);
 
     // functions collected under one roof for convience
-    std::vector<ANN> BreakDownMacro(std::vector<int> inputs, std::vector<int> outputs, int numOfScens);
+    std::vector<expertSystem> BreakDownMacro(std::vector<int> inputs, std::vector<int> outputs, int numOfScens);
 
 };
 

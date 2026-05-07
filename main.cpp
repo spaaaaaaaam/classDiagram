@@ -32,6 +32,7 @@ int main() { // main
     //setup AI
     MasterAI Agent;
     Agent.train(inputs,outputs);
+    Agent
 
     bool run = true;
     while (run) {

@@ -3,6 +3,7 @@
 //
 
 #include "MasterAI.h"
+#include "tools/expertSystem.h"
 
 void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
     // the hard part
@@ -12,7 +13,7 @@ void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
     int numOfOutputs = outputs.size();
 
     // Task breakdown
-    std::vector<ANN> Systems = Breakdown.BreakDownMacro(inputs, outputs, qauntExpertSystems);
+    std::vector<expertSystem> Systems = Breakdown.BreakDownMacro(inputs, outputs, qauntExpertSystems);
 
     // Task manager training
     Manager.buildManager(Systems);
