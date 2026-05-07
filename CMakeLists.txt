@@ -19,4 +19,6 @@ add_executable(classDiagram main.cpp
         communication/reader.cpp
         communication/reader.h
         tools/expertSystem.h
+        tools/trainer.cpp
+        tools/trainer.h
 )
