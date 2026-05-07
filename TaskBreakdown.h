@@ -9,6 +9,7 @@
 #include "communication/reader.h"
 #include "tools/random.h"
 #include "tools/expertSystem.h"
+#include "tools/trainer.h"
 
 
 class TaskBreakdown :SpeicalAgent {
@@ -20,6 +21,9 @@ class TaskBreakdown :SpeicalAgent {
         std::vector<int> inputs;
         std::vector<int> targetOutputs;
     };
+
+    //tools
+    trainer training;
     Rand random;
 
     // funcs used to create the expert systems

@@ -1,3 +1,4 @@
+
 import pygame # why isnt this working
 import random
 import time
@@ -169,7 +170,7 @@ while running:
         ents[0].action("down")
     ents[0].food -= 1
     if ents[0].food < 1:
-        ents[0].hp -= 1
+        ents[0].health -= 1
     if ents[0].health < 1:
         reset_sim()
         print("Agent has died")

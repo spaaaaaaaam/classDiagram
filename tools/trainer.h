@@ -8,7 +8,7 @@
 
 class trainer {
     public:
-    std::vector<int> runTurn(std::vector<int> AgentAction );
+    std::vector<int> runTurn(std::vector<int> AgentAction, std::vector<int> inputs );
 
 };
 

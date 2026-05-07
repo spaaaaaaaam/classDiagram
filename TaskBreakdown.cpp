@@ -5,6 +5,7 @@
 #include "TaskBreakdown.h"
 #include "communication/reader.h"
 #include "communication/reader.h"
+#include "SpeicalAgent.h"
 #include "tools/random.h"
 #include "tools/expertSystem.h"
 #include <vector>
@@ -35,10 +36,10 @@ std::vector<TaskBreakdown::scenario> TaskBreakdown::createScenarios(std::vector<
             // temporary system that just randomly throws together situations with goal of max apples and min bears
             thisScen.inputs.push_back((i + j) % 2);
             for(int s = 0; s < 25; s++) {
-                thisScen.targetOutputs.push_back(0);
+                thisScen.targetOutputs.push_back(1);
             }
             for(int s = 0; s < 25; s++) {
-                thisScen.targetOutputs.push_back(1);
+                thisScen.targetOutputs.push_back(0);
             }
         }
     }
@@ -48,7 +49,13 @@ std::vector<TaskBreakdown::scenario> TaskBreakdown::createScenarios(std::vector<
 
 expertSystem TaskBreakdown::Train(TaskBreakdown::scenario thisScenario, int generations) {
     expertSystem thisExpert;
-    
+    SpeicalAgent Agent;
+    Agent.CreateAnn(thisScenario.inputs.size());
+    for (int i = 0; i < generations; i++) {
+        Agent.MutAnn(1,Agent.Networks[0]);
+        std::vector<int> outputs = Agent.RunANN(thisScenario.inputs, 4);
+        training.runTurn(thisScenario, );
+    }
 
 
     return thisExpert;
@@ -60,7 +67,7 @@ std::vector<expertSystem> TaskBreakdown::BreakDownMacro(std::vector<int> inputs,
     std::vector<TaskBreakdown::scenario> scenarios = createScenarios (ImplyTasks(inputs, numOfScens));
     std::vector<expertSystem> experts;
     for (int i = 0; i <scenarios.size(); i++ ) {
-        experts.push_back( Train(scenarios[i]));
+        experts.push_back( Train(scenarios[i], 10000));
     }
     return experts;
 }
