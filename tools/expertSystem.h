@@ -8,7 +8,7 @@
 
 
 struct expertSystem {
-    std::vector<ANN> network;
+    ANN network;
     std::vector<int> inputs; // list of index of input var
     std::vector<int> outputs; // list of index of output vars
 };

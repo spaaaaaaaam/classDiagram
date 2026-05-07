@@ -153,7 +153,13 @@ while running:
                 else:
                     AgentSeeApp += "0\n"
                     AgentSeeBear += "0\n"
-    inputs = exchange_reader.talker(4,[AgentSeeApp + AgentSeeBear] )
+    # fake inputs:
+    inputs = []
+    for i in range(0,4):
+        inputs.append(random.randint(0,1))
+
+
+    #inputs = exchange_reader.talker(4,[AgentSeeApp + AgentSeeBear] ) # reall inputs
     time.sleep(1)
 
     draw_grid()

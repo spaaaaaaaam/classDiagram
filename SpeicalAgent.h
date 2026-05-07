@@ -15,7 +15,7 @@ public:
     bool AnnOrProc; //is it and ANN or a procces?
     ANN CreateAnn(int inputs);
     ANN MutAnn(int Mutes, ANN Network);
-    std::vector<int> RunNet(std::vector<int>, int);
+    std::vector<int> RunNet(std::vector<int>,int, int);
 
 
 

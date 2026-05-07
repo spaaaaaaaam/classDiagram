@@ -10,7 +10,7 @@ std::vector<std::vector<int>> Network = {{}};
 ANN::ANN(){}
 
 void ANN::append(std::vector<int> what, int row = -1){
-    if (!(row == -1)){
+    if (row != -1){
         int push = what[0];
         Network[row].push_back(push);
     } else {

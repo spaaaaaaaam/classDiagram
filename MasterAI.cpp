@@ -9,7 +9,7 @@ void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
     // the hard part
 
     // vars to modify the AI:
-    int qauntExpertSystems = 3;
+    int qauntExpertSystems = 15;
     int numOfOutputs = outputs.size();
 
     // Task breakdown

@@ -8,14 +8,11 @@ std::vector<int> trainer::runTurn(std::vector<int> AgentAction, std::vector<int>
     std::vector<int> newInputs; // these are what the inputs would be after AI moves
 
     // turns the inputs back into a grid the AI can move on
-    std::vector<int> appleGrid;
-    std::vector<int> bearGrid;
+    std::vector<int> appleGrid = {0,0,0,0,0,0,0};
+    std::vector<int> bearGrid = {0,0,0,0,0,0,0};
 
 
-    for (int i = 0; i < 7; i++) {
-        appleGrid.push_back(0);
-        bearGrid.push_back(0);
-    }
+
     for (int i = 0; i < 5; i++) {
         appleGrid.push_back(0);
         bearGrid.push_back(0);

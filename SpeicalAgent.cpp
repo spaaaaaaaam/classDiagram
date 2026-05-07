@@ -14,12 +14,13 @@ int input;
 bool AnnOrProc; //is it and ANN or a procces?
 
 
-ANN CreateAnn( int inputs) {
+ANN SpeicalAgent::CreateAnn( int inputs) {
     ANN net;
+    net.Network.push_back({});
 
     for (int i = 0; i < inputs; i++) {
-        int what = 0;
-         net.append({what},0);
+        std::vector<int> what = {0};
+         net.append(what,0);
 
     }
 
@@ -28,26 +29,26 @@ ANN CreateAnn( int inputs) {
         for (int j = 0; j <random.genNum(128); j++) {
             row.push_back(random.genNum(net.GetRowSize(i)));
         }
-        net.append({row},-1);
+        net.append(row,-1);
     }
     Networks.push_back(net);
     return net;
 
 }
 
-ANN MutAnn(int muts ,ANN mutNet) {
+ANN SpeicalAgent::MutAnn(int muts ,ANN mutNet) {
     ANN net = mutNet;
     int row = random.genNum(net.GetSize() -1) +1;
     net.set(row, net.GetRowSize(row), random.genNum(net.GetRowSize(row -1)));
     return(net);
 }
 
-std::vector<int> RunNet(std::vector<int> inputs, int numOfOuts, int netIndex) {
+std::vector<int> SpeicalAgent::RunNet(std::vector<int> inputs, int numOfOuts, int netIndex) {
     std::vector<int> outputs;
     std::vector<int> moves;
     ANN net = Networks[netIndex];
 
-    //net.runnet
+    outputs = net.RunANN(inputs);
 
     for (int i = 0; i < numOfOuts; i++) {
         moves.push_back(0);
@@ -56,5 +57,5 @@ std::vector<int> RunNet(std::vector<int> inputs, int numOfOuts, int netIndex) {
         moves[i%4] =  outputs[i];
     }
 
-    return(outputs);
+    return(moves);
 }
