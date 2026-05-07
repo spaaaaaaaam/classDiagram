@@ -21,7 +21,7 @@ void MasterAI::train(std::vector<int> inputs, std::vector<int> outputs) {
 std::vector<int> MasterAI::run() {
     //the easy part
 
-    std::vector<int> outputs = {0,1,2};
+    std::vector<int> outputs = {0,0,1,0};
     return(outputs);
 }
 

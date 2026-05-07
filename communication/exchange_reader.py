@@ -1,5 +1,5 @@
 # the job of this script is to read the talk.txt file to get output from AI
-def talker(expNumOutputs):
+def talker(expNumOutputs, given_output):
     run = True
     turn = "client"
     var_inputs = ""
@@ -41,7 +41,7 @@ def talker(expNumOutputs):
 
         # write to file
         talk = open("communication/PyTalk.txt","w")
-        write = "1\n2\n3\n4\n5\n6\n7\n8\n9" # P\n{var}\n{var}\n{var}...
+        write = "inputs" # P\n{var}\n{var}\n{var}...
         talk.writelines(write)
         talk.close()
 

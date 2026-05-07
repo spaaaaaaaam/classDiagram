@@ -19,22 +19,35 @@
 
 // this func reads the task file
 std::vector<int> reader::ReadInfo(std::vector<int>inputs, int numOfOutputs) {
-    // setup file reader
-    std::ifstream file("../communication/PyTalk.txt");
-    std::string line;
-    std::vector<int> outputed = {};
-    while (std::getline(file,line)) {
-        std::cout<<line;
-    }
-    file.close();
+    bool run = true;
+    std::vector<int> returner;
+    while (run) {
+        // setup file reader
+        try{
+            std::ifstream file("../communication/PyTalk.txt");
+            std::string line;
+            std::vector<std::string> outputed = {};
+            while (std::getline(file,line)) {
+                outputed.push_back(line);
+            }
+            file.close();
 
-    std::ofstream fileWrite;
-    std::string write;
-    fileWrite.open("../communication/talk.txt");
-    for (int i = 0; i < inputs.size(); i++) {
-        write = write +  std::to_string(inputs[i]) + "\n";
-    }
-    fileWrite << write;
+            std::ofstream fileWrite;
+            std::string write;
 
-    return(outputed);
+            for (int i = 0; i < inputs.size(); i++) {
+                write = write +  std::to_string(inputs[i]) + "\n";
+            }
+            fileWrite.open("../communication/talk.txt");
+            fileWrite << write + "0" ;
+
+            std::vector<int> returner;
+            for (int i = 0; i < outputed.size(); i++) {
+                returner.push_back(std::stoi(outputed[i]));
+            }
+            run = false;
+        }
+        catch (std::exception& e) {}
+    }
+    return(returner);
 }

@@ -10,6 +10,8 @@
 #include "tools/random.h"
 #include"TaskBreakdown.h"
 #include"TaskManager.h"
+#include<chrono>
+#include<thread>
 
 int main() { // main
 
@@ -35,6 +37,8 @@ int main() { // main
         if (inputs.size() != 0)int score = inputs[0];
 
         inputs.erase(inputs.begin());
+
+        std::this_thread::sleep_for(std::chrono::seconds(1));
     }
 
 

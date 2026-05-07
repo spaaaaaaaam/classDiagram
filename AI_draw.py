@@ -20,6 +20,11 @@ class entity:
     def get_loc(self):
         return([self.x,self.y])
 
+    def isCollideing(self,xWere, yWere):
+        if self.x == xWere and self.y == yWere:
+            return True
+        else:
+            return False
 
 class apple(entity):
     def __init__(self,x,y):
@@ -27,6 +32,9 @@ class apple(entity):
 
     def on_turn(self):
         pass #if Agent is on then it is eaten
+
+
+
 class bear(entity):
     def __init__(self,x,y,hp,stren):
         self.health = hp
@@ -109,14 +117,25 @@ def reset_sim():
 
 reset_sim()
 while running:
-    inputs = exchange_reader.talker(3)
+    inputs = exchange_reader.talker(4)
 
 
     screen.fill(WHITE)
     for i in range(0,len(ents)):
         ents[i].on_turn()
         ents[i].draw()
-        time.sleep(.01)
+
+        # manage ents
+        if ents[i].isCollideing(ents[0].x, ents[0].y):
+            if ents[i].color == [235,30,10]: # apple
+                ents[0].health += 1
+                ents[0].food += 25
+                ents[i].x = random.randint(0, 19)
+                ents[i].y = random.randint(0, 14)
+            elif ents[i].color == [120,100,50]:
+                ents[0].health -= 45
+
+    time.sleep(1)
     draw_grid()
 
     # agent control and managment
@@ -125,9 +144,9 @@ while running:
         ents[0].action("right")
     elif inputs[1] == 1:
         ents[0].action("left")
-    elif inputs[3] == 1:
+    elif inputs[2] == 1:
         ents[0].action("up")
-    elif inputs[4] == 1:
+    elif inputs[3] == 1:
         ents[0].action("down")
     ents[0].food -= 1
     if ents[0].food < 1:
