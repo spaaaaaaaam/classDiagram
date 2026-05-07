@@ -1,4 +1,4 @@
-import pygame
+import pygame # why isnt this working
 import random
 import time
 import communication
