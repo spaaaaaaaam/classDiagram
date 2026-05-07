@@ -17,7 +17,11 @@ int main() { // main
 
     // params:
     int varToMax;
-    std::vector<int> inputs {1,2,3,4,5,6,7,8,9};
+    std::vector<int> inputs {};
+    for (int i = 0; i < 50; i++) {
+        inputs.push_back(0);
+    }
+
     std::vector<int> outputs = {1,2,3,4};
 
     // communication setup

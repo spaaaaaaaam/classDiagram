@@ -117,7 +117,7 @@ def reset_sim():
 
 reset_sim()
 while running:
-    inputs = exchange_reader.talker(4)
+
 
 
     screen.fill(WHITE)
@@ -135,7 +135,26 @@ while running:
             elif ents[i].color == [120,100,50]:
                 ents[0].health -= 45
 
+        # get inputs for AI
+        AgentSeeApp = ""
+        AgentSeeBear = ""
+        for x in range(0,5):
+            for y in range(0,5):
+                if ents[i].isCollideing(ents[0].x + (x -2), ents[0].y +(y-2)):
+                    if ents[i].color == [235,30,10]: # apple
+                        AgentSeeApp += "1\n"
+                    else:
+                        AgentSeeApp += "0\n"
+                    if ents[i].color == [120,100,50]: # bear
+                        AgentSeeBear = "1\n"
+                    else:
+                        AgentSeeBear += "0\n"
+                else:
+                    AgentSeeApp += "0\n"
+                    AgentSeeBear += "0\n"
+    inputs = exchange_reader.talker(4,[AgentSeeApp + AgentSeeBear] )
     time.sleep(1)
+
     draw_grid()
 
     # agent control and managment

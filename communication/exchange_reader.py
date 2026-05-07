@@ -41,7 +41,7 @@ def talker(expNumOutputs, given_output):
 
         # write to file
         talk = open("communication/PyTalk.txt","w")
-        write = "inputs" # P\n{var}\n{var}\n{var}...
+        write = given_output # P\n{var}\n{var}\n{var}...
         talk.writelines(write)
         talk.close()
 
